@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include "partials/head.html" %}
+</head>
+
+<body class="blog-details-page" data-blog-index="1">
+
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}index.html" class="logo d-flex align-items-center">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+        <h1 class="sitename">Whimsical Systems</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('lösung') }}">Lösung</a></li>
+          <li><a href="{{ url_for('partner') }}">Partner</a></li>
+          <li><a href="{{ url_for('blog') }}" class="active">Blog</a></li>
+          <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+          <li><a href="{{ url_for('internal') }}">Internal</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title dark-background">
+      <div class="container position-relative">
+        <h1>Blog</h1>
+        <p>Neuigkeiten, Einblicke und Entwicklungen aus unserem Projektalltag.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('blog') }}">Blog</a></li>
+            <li id="blog-post-nav-current" class="current"></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <section id="blog-details" class="blog-details section">
+            <div class="container">
+
+              <article id="blog-details-article" class="article">
+
+                <div class="post-img">
+                  <img id="blog-details-container-main-img" alt="" class="img-fluid">
+                </div>
+
+                <h2 id="blog-details-titel" class="title"></h2>
+
+                <div class="meta-top">
+                  <ul>
+                    <li class="d-flex align-items-center"><i class="bi bi-person"></i>
+                      <a id="blog-details-author">Autorname</a>
+                    </li>
+
+                    <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <a><time
+                          id="blog-details-date"></time></a></li>
+                  </ul>
+                </div>
+                <div id="blog-content" class="content"></div>
+                <div id="photo-tour">
+                  <h3>Unsere Fototour</h3>
+
+                  <div id="bootstrap-gallery-carousel" class="carousel slide py-4">
+                    <div id="carousel" class="carousel-inner">
+
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#bootstrap-gallery-carousel"
+                      data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span
+                        class="visually-hidden">Previous</span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#bootstrap-gallery-carousel"
+                      data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span
+                        class="visually-hidden">Next</span></button>
+                  </div>
+                  <video id="blog-video" class="responsive-video py-4" controls>
+                    <source id="video-source">
+                  </video>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-4 sidebar">
+
+          <div class="widgets-container">
+
+            <div class="blog-author-widget widget-item">
+
+              <div class="d-flex flex-column align-items-center">
+                <img id="author-details-img" src="" class="rounded-circle flex-shrink-0" alt="">
+                <h4 id="author-name"></h4>
+
+                <p id="author-description"></p>
+
+              </div>
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+    <span class="visually-hidden">Scroll to top</span>
+  </a>
+
+  <div id="preloader"></div>
+
+  {% include "partials/scripts.html" %}
+  <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/Blog/renderBlogPost.js') }}"></script>
+
+
+</body>
+
+</html>

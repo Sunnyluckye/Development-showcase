@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include "partials/head.html" %}
+</head>
+
+<body class="blog-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+        <h1 class="sitename">Whimsicalsystems</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('lösung') }}">Lösung</a></li>
+          <li><a href="{{ url_for('partner') }}">Partner</a></li>
+          <li><a href="{{ url_for('blog') }}" class="active">Blog</a></li>
+          <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+          <li><a href="{{ url_for('internal') }}">Internal</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title dark-background">
+      <div class="container position-relative">
+        <h1>Blog</h1>
+        <p>Neuigkeiten, Einblicke und Entwicklungen aus unserem Projektalltag.</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li class="current">Blog</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Searchbar -->
+    <div class="search-widget widget-item">
+      <form>
+        <input type="text" id="searchInput" placeholder="Suche nach einem Blogpost">
+      </form>
+    </div> 
+
+    <section class="blog-posts section">
+      <div class="container">
+        <div id="blog-posts" class="row gy-4">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <span class="visually-hidden">Scroll to top</span>
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <div id="preloader"></div>
+
+  {% include "partials/scripts.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/Blog/renderBlogPreview.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/searchbar.js') }}"></script>
+
+</body>
+
+</html>

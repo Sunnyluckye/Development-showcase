@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% include "partials/head.html" %}
+</head>
+
+<body>
+
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+            <a href="{{ url_for('index') }}" class="logo d-flex align-items-center">
+                <!-- Uncomment the line below if you also wish to use an image logo -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+                <h1 class="sitename">Whimsical Systems</h1>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('lösung') }}">Lösung</a></li>
+                    <li><a href="{{ url_for('partner') }}">Partner</a></li>
+                    <li><a href="{{ url_for('blog') }}">Blog</a></li>
+                    <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+                    <li><a href="{{ url_for('internal') }}" class="active">Internal</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main">
+
+        <div class="page-title dark-background">
+            <div class="container position-relative">
+                <h1>Internal</h1>
+                <p>Dies ist unser interner Bereich für Kunden von Whimsical Systems.</p>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li class="current">Internal</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <section id="solution" class="internal section">
+            <div class="container section-title" data-aos="fade-up">
+                <h2 id="title">Login</h2>
+            </div>
+
+            <div class="container">
+                <div id="login" data-aos="fade-up" data-aos-delay="100">
+                    <form id="loginForm" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+                        <input name="username" class="form-control" placeholder="Benutzername" required
+                            aria-label="Benutzername"><br>
+
+                        <input name="password" type="password" class="form-control" placeholder="Passwort" required
+                            aria-label="Passwort"><br>
+                        <button type="submit">Einloggen</button>
+                    </form>
+                </div>
+                <div id="internal" class="row gy-4 d-none">
+                    <div class="col-lg-6">
+                        <button type="button" id="logoutBtn">Logout</button>
+                        <button type="button" id="loadCarsBtn" class="btn btn-primary">Fahrzeuge
+                            laden</button>
+                        <p id="output" class="my-3"></p>
+                        <select id="carSelect" class="form-select my-3">
+                        </select>
+                        <button type="button" id="connect">Verbinden</button>
+                        <p id="log" class="my-3"></p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex justify-content-between">
+                            <button type="button" id="forwardBtn">Vorwärts</button>
+                            <button type="button" id="backwardBtn">Rückwärts</button>
+                            <button type="button" id="leftBtn">Links</button>
+                            <button type="button" id="rightBtn">Rechts</button>
+                            <button type="button" id="stopBtn">Stoppen</button>
+                        </div>
+                        <canvas id="streamCanvas" class="my-3" width="640" height="480"
+                            style=" border-radius: 16px; overflow: hidden; border: 1px solid #ccc;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {% include "partials/footer.html" %}
+
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+        <i class="bi bi-arrow-up-short"></i>
+        <span class="visually-hidden">Scroll to top</span>
+    </a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    {% include "partials/scripts.html" %}
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/listCars.js') }}"></script>
+    <script type="module">
+        import { WebSocketClient } from "/static/js/ws-client.js";
+        import { loadCars } from "/static/js/listCars.js"
+
+        let streamSocket = null;
+        const wsClient = new WebSocketClient("wss://whimsicalsystems.de/ws");
+
+        let cars = []
+
+        document.getElementById("loadCarsBtn").addEventListener("click", async () => {
+            cars = await loadCars();
+        });
+
+        document.getElementById("connect").addEventListener("click", async () => {
+            try {
+                if (streamSocket && streamSocket.readyState === WebSocket.OPEN) {
+                    streamSocket.close();
+                }
+
+                await wsClient.connect(cars); // wartet auf "init_ok"
+                const savedToken = localStorage.getItem("token");
+
+                streamSocket = new WebSocket(`wss://whimsicalsystems.de/ws/stream?token=${encodeURIComponent(savedToken)}`);
+
+                const canvas = document.getElementById("streamCanvas");
+                const ctx = canvas.getContext("2d");
+                const img = new Image();
+
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                };
+
+                streamSocket.onmessage = (event) => {
+                    const base64Data = event.data;
+                    img.src = 'data:image/jpeg;base64,' + base64Data;
+                };
+
+                streamSocket.onerror = (err) => {
+                    console.error("Fehler im Stream-WebSocket:", err);
+                };
+            } catch (err) {
+                console.error("Verbindung konnte nicht aufgebaut werden:", err);
+            }
+        });
+
+        document.getElementById('forwardBtn').addEventListener('click', () => {
+            wsClient.sendMessage('forward');
+        });
+
+        document.getElementById('backwardBtn').addEventListener('click', () => {
+            wsClient.sendMessage('backward');
+        });
+
+        document.getElementById('leftBtn').addEventListener('click', () => {
+            wsClient.sendMessage('left');
+        });
+
+        document.getElementById('rightBtn').addEventListener('click', () => {
+            wsClient.sendMessage('right');
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            wsClient.sendMessage('stop');
+        });
+
+        document.getElementById("streamCanvas").addEventListener("error", () => {
+            const img = document.getElementById("stream");
+            img.style.display = "none";
+            const errorEl = document.createElement("p");
+            errorEl.textContent = "❌ Kamerastream nicht verfügbar.";
+            errorEl.style.color = "red";
+            errorEl.style.fontWeight = "bold";
+            document.getElementById("chat").appendChild(errorEl);
+        });
+
+        const movement = {
+            forward: false,
+
+            backward: false,
+
+            left: false,
+
+            right: false,
+        };
+
+        function updateMovement() {
+            if (movement.forward) wsClient.sendMessage("forward");
+            else if (movement.backward) wsClient.sendMessage("backward");
+            else wsClient.sendMessage("stop");
+
+            if (movement.left) wsClient.sendMessage("left");
+            else if (movement.right) wsClient.sendMessage("right");
+            else wsClient.sendMessage("stop_steering");
+        }
+
+        wsClient.onOpen(() => {
+            // Jetzt ist wsClient verbunden – Event-Listener registrieren
+            document.addEventListener("keydown", handleKeyDown);
+            document.addEventListener("keyup", handleKeyUp);
+        });
+        function handleKeyDown(event) {
+            switch (event.key) {
+                case "ArrowUp":
+                    movement.forward = true;
+                    break;
+                case "ArrowDown":
+                    movement.backward = true;
+                    break;
+                case "ArrowLeft":
+                    movement.left = true;
+                    break;
+                case "ArrowRight":
+                    movement.right = true;
+                    break;
+                case "s":
+                    wsClient.sendMessage("stop");
+                    break;
+                case "w":
+                    wsClient.sendMessage("Camera up");
+                    break;
+                case "x":
+                    wsClient.sendMessage("Camera down");
+                    break;
+                case "a":
+                    wsClient.sendMessage("Camera left");
+                    break;
+                case "d":
+                    wsClient.sendMessage("Camera right");
+                    break;
+            }
+            updateMovement();
+        }
+
+        function handleKeyUp(event) {
+            switch (event.key) {
+                case "ArrowUp":
+                    movement.forward = false;
+                    break;
+                case "ArrowDown":
+                    movement.backward = false;
+                    break;
+                case "ArrowLeft":
+                    movement.left = false;
+                    break;
+                case "ArrowRight":
+                    movement.right = false;
+                    break;
+            }
+            updateMovement();
+        }
+
+    </script>
+
+</body>
+
+</html>

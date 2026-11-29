@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include "partials/head.html" %}
+</head>
+
+<body>
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+        <h1 class="sitename">Whimsical Systems</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('lösung') }}" class="active">Lösung</a></li>
+          <li><a href="{{ url_for('partner') }}">Partner</a></li>
+          <li><a href="{{ url_for('blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+          <li><a href="{{ url_for('internal') }}">Internal</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background">
+      <div class="container position-relative">
+        <h1>Lösung</h1>
+        <p>Hier erfährst Du, warum Du unserer Produkt brauchst</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li class="current">Lösung</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Solution Section -->
+    <section id="solution" class="about section">
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Solution</h2>
+        <p>What we build – and why</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <p>
+              Unser Projekt kombiniert praxisnahes Lernen mit echter Technologie: Wir entwickeln eine maßgeschneiderte
+              Steuerungssoftware für PiCarX-Roboterfahrzeuge – mit Fokus auf Teamarbeit, Open Source und
+              Systemintegration.
+            </p>
+            <p>
+              Die Software vereint verschiedene Module: Sie ermöglicht die manuelle und automatische Steuerung des
+              Fahrzeugs,
+              bindet Kameras ein und verarbeitet deren Livebilder. Zudem integrieren wir erste Schritte zur Bildanalyse
+              – etwa zur Linienverfolgung oder Hinderniserkennung.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-circle"></i> <span>Hardwarenahe Entwicklung mit Raspberry Pi, Kamera, Sensoren
+                  und Motorsteuerung.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Open Source Tools wie Nextcloud, Gitea und OpenProject –
+                  selbst gehostet und im Team administriert.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Versionierung, Projektplanung und kollaboratives Arbeiten
+                  auf professionellem Niveau.</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Solution Section -->
+
+
+  </main>
+
+  {% include "partials/footer.html" %}
+
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+    <span class="visually-hidden">Scroll to top</span>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  {% include "partials/scripts.html" %}
+
+</body>
+
+</html>

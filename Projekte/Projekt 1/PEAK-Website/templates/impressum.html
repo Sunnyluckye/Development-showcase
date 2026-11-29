@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include "partials/head.html" %}
+</head>
+
+<body>
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+        <h1 class="sitename">Whimsical Systems</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('lösung') }}">Lösung</a></li>
+          <li><a href="{{ url_for('partner') }}">Partner</a></li>
+          <li><a href="{{ url_for('blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+          <li><a href="{{ url_for('internal') }}">Internal</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background">
+      <div class="container position-relative">
+        <h1>Impressum</h1>
+
+      </div>
+    </div><!-- End Page Title -->
+
+    <section id="contact" class="contact section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <p>Impressum + Datenschutz</p>
+      </div>
+      <div class="px-5">
+        <h2>Impressum</h2>
+        <p>Angaben gemäß § 5 TMG:</p>
+        <p>
+          Dies ist eine nicht-gewerbliche Website, erstellt im Rahmen einer Umschulung bei der Deutschen
+          Angestellten-Akademie. Für die Inhalte ist die DAA verantwortlich. Wir verweisen in dem Zusammenhang auf das
+          <a href="https://daa.de/impressum">Impressum der DAA</a>.
+        </p>
+      </div>
+      <div class="px-5">
+        <h2>Datenschutzerklärung</h2>
+        <p>
+          Diese Website dient ausschließlich Übungszwecken. Es werden keine personenbezogenen Daten durch die Website
+          selbst erhoben, gespeichert oder verarbeitet.
+        </p>
+
+        <h3>1. Server-Logfiles</h3>
+        <p>
+          Beim Besuch dieser Website werden durch den Webhoster (Hetzner Online GmbH) automatisch sogenannte
+          Server-Logfiles gespeichert. Diese beinhalten z. B. IP-Adresse, Browsertyp und Uhrzeit des Zugriffs. Diese
+          Daten dienen der technischen Überwachung und Sicherheit des Webservers. Eine Auswertung durch uns als
+          Betreiber erfolgt nicht.
+        </p>
+
+        <h3>2. Kontaktformular</h3>
+        <p>
+          Das Kontaktformular ist rein funktional und überträgt keine Daten. Die eingegebenen Inhalte werden nicht
+          gespeichert oder gesendet und nach der Anzeige sofort gelöscht.
+        </p>
+
+        <h3>3. Externe Dienste & Cookies</h3>
+        <p>
+          Diese Website verwendet keine Cookies und keine externen Dienste.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <span class="visually-hidden">Scroll to top</span>
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  {% include "partials/scripts.html" %}
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.target;
+      alert("Nachricht gesendet!");
+      form.reset();
+    });
+  </script>
+
+</body>
+
+</html>

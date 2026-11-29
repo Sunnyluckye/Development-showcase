@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include "partials/head.html" %}
+</head>
+
+<body class="index-page">
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="40">
+        <h1 class="sitename">Whimsical Systems</h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+          <li><a href="{{ url_for('lösung') }}">Lösung</a></li>
+          <li><a href="{{ url_for('partner') }}">Partner</a></li>
+          <li><a href="{{ url_for('blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('contact') }}">Kontakt</a></li>
+          <li><a href="{{ url_for('internal') }}">Internal</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+  <main class="main">
+    <section id="hero" class="hero section dark-background">
+      <div id="hero-carousel" data-bs-interval="5000" class="container carousel carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-item active">
+          <div class="carousel-container">
+            <h2 class="animate__animated animate__fadeInDown">Willkommen bei Whimsical Systems</h2>
+            <h3 class="animate__animated animate__fadeInUp">Wo Technologie auf Fantasie trifft.</h3>
+            <a href="{{ url_for('lösung') }}" class="btn-get-started animate__animated animate__fadeInUp scrollto">Read
+              More</a>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-container">
+            <h2 class="animate__animated animate__fadeInDown">Der Fuhrpark der Zukunft. Heute.</h2>
+            <p class="animate__animated animate__fadeInUp">Verwalte und steuere eine ganze Flotte autonomer PiCars –
+              zentral, smart und modular.</p>
+            <a href="{{ url_for('lösung') }}" class="btn-get-started animate__animated animate__fadeInUp scrollto">Read
+              More</a>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="carousel-container">
+            <h2 class="animate__animated animate__fadeInDown">Offene Architektur für offene Köpfe</h2>
+            <p class="animate__animated animate__fadeInUp">Nicht nur für Bildung und Forschung.</p>
+            <a href="{{ url_for('lösung') }}" class="btn-get-started animate__animated animate__fadeInUp scrollto">Read
+              More</a>
+          </div>
+        </div>
+
+        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </a>
+
+        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </a>
+
+      </div>
+
+      <svg class="hero-waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 24 150 28 " preserveAspectRatio="none">
+        <defs>
+          <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+        </defs>
+        <g class="wave1">
+          <use xlink:href="#wave-path" x="50" y="3"></use>
+        </g>
+        <g class="wave2">
+          <use xlink:href="#wave-path" x="50" y="0"></use>
+        </g>
+        <g class="wave3">
+          <use xlink:href="#wave-path" x="50" y="9"></use>
+        </g>
+      </svg>
+
+    </section>
+
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>Wer wir sind</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <p>
+              Wir sind ein engagiertes Entwicklerteam in Umschulung bei der Deutschen Angestellten-Akademie (DAA), mit
+              dem gemeinsamen Ziel, eine moderne Steuerungssoftware für PiCar-Fuhrparks zu entwickeln. Dieses Projekt
+              ist Teil unserer praxisorientierten Qualifizierung – kein kommerzielles Unternehmen, sondern eine
+              Lernerfahrung mit echtem Anspruch an Qualität und Innovation.
+            </p>
+            <ul>
+              <li><i class="bi bi-check2-circle"></i> <span>Praxisnahes Projekt mit Fokus auf moderne
+                  Technologien.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Transparente Entwicklung im Sinne der
+                  Open-Source-Philosophie.</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span>Teamwork, Kreativität und kontinuierliches Lernen.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <p>
+              Unsere Arbeit basiert auf Offenheit und Lernbereitschaft. Als Open-Source-Projekt dokumentieren wir alle
+              Fortschritte öffentlich – für andere Lernende, Interessierte und potenzielle Mitwirkende. Dieses Projekt
+              ist kein kommerzielles Angebot, sondern ein transparenter Beitrag zur digitalen Bildung.
+            </p>
+            <a href="{{ url_for('blog') }}" class="read-more"><span>Jetzt mehr erfahren</span><i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="container">
+        <div class="text-center">
+          <section>
+            <h2 class="section-heading text-uppercase">Timeline</h2>
+            <h3 class="section-subheading text-muted">Die Wichtigsten Momente unserer Firma</h3>
+          </section>
+        </div>
+        <ul class="timeline">
+          <li>
+            <div class="timeline-image">
+            </div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h4>20. Mai 2025</h4>
+                <h4 class="subheading">Die Reise beginnt</h4>
+              </div>
+              <div class="timeline-body">
+                <p class="text-muted">Die Gründung unserer eigenen Firma</p>
+              </div>
+            </div>
+          </li>
+          <li class="timeline-inverted">
+            <div class="timeline-image"></div>
+            <div class="timeline-panel">
+              <div class="timeline-heading">
+                <h4>26. Mai 2025</h4>
+                <h4 class="subheading">Es fährt! </h4>
+              </div>
+              <div class="timeline-body">
+                <p class="text-muted">Unser PiCarX ist einsatzbereit.</p>
+              </div>
+            </div>
+          </li>
+          <li class="timeline-inverted">
+            <div class="timeline-image">
+              <h4>
+                Be Part
+                <br />
+                Of Our
+                <br />
+                Story!
+              </h4>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Portfolio</h2>
+      <p>Was wir bisher erschaffen haben!</p>
+    </div>
+
+
+    <section id="hero" class="hero section dark-background">
+
+      <div id="hero-carousel1" data-bs-interval="5000" class="container carousel carousel-fade" data-bs-ride="carousel">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="carousel-container">
+            <img src="{{ url_for('static', filename='img/PiCar/photo_carousel_1.jpg.JPG') }}" class="img-fluid" alt=""
+              width="500">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="carousel-container">
+            <img src="{{ url_for('static', filename='img/PiCar/Foto Karussell 2.jpg') }}" class="img-fluid" alt=""
+              width="500">
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="carousel-container">
+            <img src="{{ url_for('static', filename='img/PiCar/Foto Karussell 3.JPG') }}" class="img-fluid" alt=""
+              width="500">
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+          <div class="carousel-container">
+            <img src="{{ url_for('static', filename='img/PiCar/photo_carousel_4.jpeg') }}" class="img-fluid" alt=""
+              width="450">
+          </div>
+        </div>
+
+        <!-- Für den Prev Button -->
+        <a class="carousel-control-prev" href="#hero-carousel1" role="button" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </a>
+
+        <!-- Für den Next Button -->
+        <a class="carousel-control-next" href="#hero-carousel1" role="button" data-bs-slide="next">
+          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Foto-Karussell ende -->
+
+    <!-- Team Section -->
+    <section id="team" class="team section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Team</h2>
+        <p>Our Hardworking Team</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-member">
+
+              <div class="member-info">
+                <h4>Person für</h4> <!-- Hier wurde der Name der eigentlich Person entfernt -->
+                <span>Organisator und Leitung der Anwendungsentwickler</span>
+              </div>
+            </div>
+          </div><!-- End Team Member -->
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="team-member">
+
+              <div class="member-info">
+                <h4>Person für</h4> <!-- Hier wurde der Name der eigentlich Person entfernt -->
+                <span>Organisator und Leitung der Systemintegratoren</span>
+              </div>
+            </div>
+          </div><!-- End Team Member -->
+
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+            <div class="team-member">
+              <div class="member-info">
+                <h4>Person für</h4> <!-- Hier wurde der Name der eigentlich Person entfernt -->
+                <span>Management</span>
+              </div>
+            </div>
+          </div><!-- End Team Member -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Team Section -->
+
+    <!-- Recent Posts Section -->
+    <section id="recent-posts" class="recent-posts section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Recent Posts</h2>
+        <p>Recent Blog Posts<br></p>
+      </div><!-- End Section Title -->
+
+      <!-- Recent blog section -->
+      <div class="container">
+        <div id="blog-posts" class="row gy-4">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <span class="visually-hidden">Scroll to top</span>
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  {% include "partials/scripts.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/Blog/renderBlogPreview.js') }}"></script>
+
+</body>
+
+</html>
